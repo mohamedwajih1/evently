@@ -1,0 +1,183 @@
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:svg_flutter/svg_flutter.dart';
+
+import '../app_account/login.dart';
+import '../common/app_consts.dart';
+import '../common/theme/app_colors.dart';
+import '../common/theme/app_theme.dart';
+import '../common/theme/theme_controller.dart';
+import '../widgets/onbording_indecator.dart';
+
+class Onboarding extends StatefulWidget {
+  const Onboarding({super.key});
+  static final String routName = '/onboarding';
+
+  @override
+  State<Onboarding> createState() => _OnboardingState();
+}
+
+class _OnboardingState extends State<Onboarding> {
+  final bool isDark = themeNotifier.value == ThemeMode.dark;
+
+  int currentPage = 0;
+  final PageController _controller = PageController();
+
+  void nextPage() {
+    _controller.nextPage(
+      duration: Duration(milliseconds: 300),
+      curve: Curves.easeIn,
+    );
+  }
+
+  void previousPage() {
+    _controller.previousPage(
+      duration: Duration(milliseconds: 300),
+      curve: Curves.easeIn,
+    );
+  }
+
+  void prfsFinshOnboarding() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool(AppConsts.onboardingFinshedKey, true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: isDark
+          ? AppTheme.darkTheme.scaffoldBackgroundColor
+          : AppTheme.lightTheme.scaffoldBackgroundColor,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              spacing: 28,
+              children: [
+                Image.asset(AppConsts.eventlyLogo, width: 159),
+                Expanded(
+                  child: PageView.builder(
+                    onPageChanged: (value) {
+                      setState(() {
+                        currentPage = value;
+                      });
+                    },
+                    controller: _controller,
+                    itemCount: AppConsts.lightOnboardingImages.length - 1,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 28,
+                        children: [
+                          Center(
+                            child: Image.asset(
+                              isDark
+                                  ? AppConsts.darkOnboardingImages[index + 1]
+                                  : AppConsts.lightOnboardingImages[index + 1],
+                              width: 357,
+                              height: 357,
+                            ),
+                          ),
+                          Text(
+                            'Find Events That Inspire You',
+                            style: TextStyle(
+                              color: AppColors.purpleColor,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            AppConsts.eventlyOnboardingSbTitles[index + 1],
+                            style: TextStyle(
+                              color: isDark
+                                  ? AppTheme
+                                        .darkTheme
+                                        .textTheme
+                                        .bodyMedium!
+                                        .color
+                                  : AppTheme
+                                        .lightTheme
+                                        .textTheme
+                                        .bodyMedium!
+                                        .color,
+                              fontSize: 18,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+
+                SizedBox(
+                  height: 45,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Visibility(
+                        maintainSize: true,
+                        maintainAnimation: true,
+                        maintainState: true,
+                        visible: currentPage != 0,
+                        child: InkWell(
+                          onTap: () {
+                            previousPage();
+                          },
+                          child: SvgPicture.asset(
+                            AppConsts.arrowBack,
+                            width: 45,
+                            height: 45,
+                          ),
+                        ),
+                      ),
+                      Spacer(),
+                      Row(
+                        spacing: 6,
+                        children: List.generate(
+                          AppConsts.darkOnboardingImages.length - 1,
+                          (index) {
+                            return OnbordingIndecator(
+                              isCuurent: currentPage == index,
+                            );
+                          },
+                        ),
+                      ),
+
+                      Spacer(),
+
+                      InkWell(
+                        onTap: () {
+                          print('1===> $currentPage');
+                          if (currentPage ==
+                              AppConsts.darkOnboardingImages.length - 2) {
+                            prfsFinshOnboarding();
+                            //ToDo github syncronization
+                            Navigator.of(
+                              context,
+                            ).pushReplacementNamed(Login.routName);
+                          } else {
+                            setState(() {
+                              nextPage();
+                            });
+                          }
+                        },
+                        child: SvgPicture.asset(
+                          AppConsts.nextArrow,
+                          width: 45,
+                          height: 45,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
