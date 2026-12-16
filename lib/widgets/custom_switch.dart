@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:svg_flutter/svg.dart';
 
-import '../common/app_consts.dart';
+import '../common/app_assets.dart';
 import '../common/theme/app_colors.dart';
 
 class CustomSwitch extends StatelessWidget {
@@ -16,7 +16,7 @@ class CustomSwitch extends StatelessWidget {
         height: 30,
         width: 63,
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.purpleColor, width: 2),
+          border: Border.all(color: AppColors.purpleMainColor, width: 2),
           // color: AppColors.purpleColor,
           borderRadius: BorderRadius.circular(15),
         ),
@@ -27,7 +27,7 @@ class CustomSwitch extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(0),
                 child: SvgPicture.asset(
-                  isEng ? AppConsts.aRBIcon : AppConsts.eNGIcon,
+                  isEng ? AppAssets.aRBIcon : AppAssets.eNGIcon,
                   width: 21,
                 ),
               ),
@@ -40,10 +40,10 @@ class CustomSwitch extends StatelessWidget {
                 padding: const EdgeInsets.all(3),
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.purpleColor,
+                  color: AppColors.purpleMainColor,
                 ),
                 child: SvgPicture.asset(
-                  isEng ? AppConsts.eNGIcon : AppConsts.aRBIcon,
+                  isEng ? AppAssets.eNGIcon : AppAssets.aRBIcon,
                   width: 21,
                 ),
               ),

@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../common/app_consts.dart';
-import '../common/theme/app_colors.dart';
-import '../common/theme/app_theme.dart';
-import '../common/theme/theme_controller.dart';
-import '../widgets/custom_switch.dart';
+import '../../common/app_assets.dart';
+import '../../common/theme/app_colors.dart';
+import '../../common/theme/app_theme.dart';
+import '../../common/theme/theme_controller.dart';
+import '../../widgets/custom_switch.dart';
 import 'onboarding.dart';
 
 class FirstOnboarding extends StatefulWidget {
@@ -44,22 +44,22 @@ class _OnboardingState extends State<FirstOnboarding> {
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [Image.asset(AppConsts.eventlyLogo, width: 159)],
+                  children: [Image.asset(AppAssets.eventlyLogo, width: 159)],
                 ),
                 Image.asset(
-                  AppConsts.lightOnboardingImages[0],
+                  AppAssets.lightOnboardingImages[0],
                   width: screenWidth * 0.93,
                 ),
                 Text(
-                  AppConsts.eventlyOnboardingTitles[0],
+                  AppAssets.eventlyOnboardingTitles[0],
                   style: TextStyle(
-                    color: AppColors.purpleColor,
+                    color: AppColors.purpleMainColor,
                     fontSize: screenWidth * 0.055,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
-                  AppConsts.eventlyOnboardingSbTitles[0],
+                  AppAssets.eventlyOnboardingSbTitles[0],
                   style: TextStyle(
                     color: isDark
                         ? AppTheme.darkTheme.textTheme.bodyMedium!.color
@@ -75,7 +75,7 @@ class _OnboardingState extends State<FirstOnboarding> {
                         Text(
                           'Language',
                           style: TextStyle(
-                            color: AppColors.purpleColor,
+                            color: AppColors.purpleMainColor,
                             fontSize: screenWidth * 0.06,
                           ),
                         ),
@@ -94,7 +94,7 @@ class _OnboardingState extends State<FirstOnboarding> {
                         Text(
                           'Theme',
                           style: TextStyle(
-                            color: AppColors.purpleColor,
+                            color: AppColors.purpleMainColor,
                             fontSize: screenWidth * 0.06,
                           ),
                         ),
@@ -117,17 +117,17 @@ class _OnboardingState extends State<FirstOnboarding> {
                             if (states.contains(WidgetState.selected)) {
                               return Icon(
                                 Icons.nightlight_round,
-                                color: AppColors.purpleColor,
+                                color: AppColors.purpleMainColor,
                               );
                             }
                             return Icon(Icons.wb_sunny, color: Colors.white);
                           }),
                           activeThumbColor: Colors.white,
-                          activeTrackColor: AppColors.purpleColor,
-                          inactiveThumbColor: AppColors.purpleColor,
+                          activeTrackColor: AppColors.purpleMainColor,
+                          inactiveThumbColor: AppColors.purpleMainColor,
                           inactiveTrackColor: Colors.white,
                           trackOutlineColor: WidgetStatePropertyAll(
-                            AppColors.purpleColor,
+                            AppColors.purpleMainColor,
                           ),
                         ),
                       ],
@@ -141,7 +141,7 @@ class _OnboardingState extends State<FirstOnboarding> {
                   child: Container(
                     alignment: Alignment(0, 0),
                     decoration: BoxDecoration(
-                      color: AppColors.purpleColor,
+                      color: AppColors.purpleMainColor,
                       borderRadius: BorderRadius.circular(screenWidth * 0.033),
                     ),
                     height: screenHeight * 0.056,

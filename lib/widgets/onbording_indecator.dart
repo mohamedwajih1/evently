@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../common/theme/app_colors.dart';
 import '../common/theme/theme_controller.dart';
@@ -15,10 +15,10 @@ class OnbordingIndecator extends StatelessWidget {
       height: 9,
       decoration: BoxDecoration(
         color: isCuurent
-            ? AppColors.purpleColor
+            ? AppColors.purpleMainColor
             : isDarck
             ? Colors.white
-            : AppColors.blackColor,
+            : AppColors.darkTxColor,
         borderRadius: BorderRadius.circular(20),
       ),
     );

@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'app_account/login.dart';
 import 'common/app_consts.dart';
 import 'common/theme/app_theme.dart';
 import 'common/theme/theme_controller.dart';
-import 'onboarding/first_onboarding.dart';
-import 'onboarding/onboarding.dart';
+import 'screens/app_account/login.dart';
+import 'screens/onboarding/first_onboarding.dart';
+import 'screens/onboarding/onboarding.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,7 +18,7 @@ void main() async {
 
 Future<bool> isFinshedOnboarding() async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
-  return  prefs.getBool(AppConsts.onboardingFinshedKey) ??  false;
+  return prefs.getBool(AppConsts.onboardingFinshedKey) ?? false;
 }
 
 Future<bool> isdark() async {

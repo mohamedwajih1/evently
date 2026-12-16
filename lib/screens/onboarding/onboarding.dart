@@ -1,13 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:svg_flutter/svg_flutter.dart';
 
+import '../../common/app_assets.dart';
+import '../../common/app_consts.dart';
+import '../../common/theme/app_colors.dart';
+import '../../common/theme/app_theme.dart';
+import '../../common/theme/theme_controller.dart';
+import '../../widgets/onbording_indecator.dart';
 import '../app_account/login.dart';
-import '../common/app_consts.dart';
-import '../common/theme/app_colors.dart';
-import '../common/theme/app_theme.dart';
-import '../common/theme/theme_controller.dart';
-import '../widgets/onbording_indecator.dart';
 
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
@@ -55,7 +56,7 @@ class _OnboardingState extends State<Onboarding> {
             child: Column(
               spacing: 28,
               children: [
-                Image.asset(AppConsts.eventlyLogo, width: 159),
+                Image.asset(AppAssets.eventlyLogo, width: 159),
                 Expanded(
                   child: PageView.builder(
                     onPageChanged: (value) {
@@ -64,7 +65,7 @@ class _OnboardingState extends State<Onboarding> {
                       });
                     },
                     controller: _controller,
-                    itemCount: AppConsts.lightOnboardingImages.length - 1,
+                    itemCount: AppAssets.lightOnboardingImages.length - 1,
                     itemBuilder: (context, index) {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,8 +74,8 @@ class _OnboardingState extends State<Onboarding> {
                           Center(
                             child: Image.asset(
                               isDark
-                                  ? AppConsts.darkOnboardingImages[index + 1]
-                                  : AppConsts.lightOnboardingImages[index + 1],
+                                  ? AppAssets.darkOnboardingImages[index + 1]
+                                  : AppAssets.lightOnboardingImages[index + 1],
                               width: 357,
                               height: 357,
                             ),
@@ -82,13 +83,13 @@ class _OnboardingState extends State<Onboarding> {
                           Text(
                             'Find Events That Inspire You',
                             style: TextStyle(
-                              color: AppColors.purpleColor,
+                              color: AppColors.purpleMainColor,
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
-                            AppConsts.eventlyOnboardingSbTitles[index + 1],
+                            AppAssets.eventlyOnboardingSbTitles[index + 1],
                             style: TextStyle(
                               color: isDark
                                   ? AppTheme
@@ -127,7 +128,7 @@ class _OnboardingState extends State<Onboarding> {
                             previousPage();
                           },
                           child: SvgPicture.asset(
-                            AppConsts.arrowBack,
+                            AppAssets.arrowBack,
                             width: 45,
                             height: 45,
                           ),
@@ -137,7 +138,7 @@ class _OnboardingState extends State<Onboarding> {
                       Row(
                         spacing: 6,
                         children: List.generate(
-                          AppConsts.darkOnboardingImages.length - 1,
+                          AppAssets.darkOnboardingImages.length - 1,
                           (index) {
                             return OnbordingIndecator(
                               isCuurent: currentPage == index,
@@ -152,7 +153,7 @@ class _OnboardingState extends State<Onboarding> {
                         onTap: () {
                           print('1===> $currentPage');
                           if (currentPage ==
-                              AppConsts.darkOnboardingImages.length - 2) {
+                              AppAssets.darkOnboardingImages.length - 2) {
                             prfsFinshOnboarding();
                             //ToDo github syncronization
                             Navigator.of(
@@ -165,7 +166,7 @@ class _OnboardingState extends State<Onboarding> {
                           }
                         },
                         child: SvgPicture.asset(
-                          AppConsts.nextArrow,
+                          AppAssets.nextArrow,
                           width: 45,
                           height: 45,
                         ),
